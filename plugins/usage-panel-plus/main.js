@@ -36,8 +36,9 @@
     var style = document.createElement("style");
     style.setAttribute("data-zcode-soul-usage-style", "1");
     style.textContent = [
-        "#" + ROOT_ID + "{display:flex;justify-content:center;gap:12px;width:100%;box-sizing:border-box;",
-        "min-width:0;max-width:100%;margin-top:8px;font-size:13px;line-height:20px}",
+        "#" + ROOT_ID + "{position:relative;display:flex;justify-content:flex-start;gap:8px;width:100%;box-sizing:border-box;",
+        "min-width:0;max-width:100%;margin:0 0 -10px;padding:4px 16px 12px 16px;border-radius:30px 30px 0 0;",
+        "background:var(--color-background,var(--background,#fff));font-size:13px;line-height:20px}",
         "#" + ROOT_ID + " .pill{display:inline-flex;align-items:center;gap:6px;box-sizing:border-box;",
         "max-width:100%;padding:1px 8px;border:none;border-radius:24px;background:transparent;",
         "color:var(--color-foreground-subtle,#9aa0a8);font:inherit;font-variant-numeric:tabular-nums;line-height:inherit;white-space:nowrap;cursor:pointer}",
@@ -346,10 +347,9 @@
         var spot = locateComposer();
         if (spot) {
             card = spot.card;
-            // 排在输入框卡片正后方（父容器里还有 absolute 定位的浮层兄弟，不能简单 append）
-            if (root.previousElementSibling !== card) {
-                if (card.nextSibling) spot.parent.insertBefore(root, card.nextSibling);
-                else spot.parent.appendChild(root);
+            // 排在输入框卡片正前方（输入框上方）
+            if (root.nextElementSibling !== card) {
+                spot.parent.insertBefore(root, card);
             }
         }
         if (!panel.isConnected) document.body.appendChild(panel);
